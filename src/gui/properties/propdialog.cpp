@@ -27,6 +27,14 @@ PropDialog::PropDialog( QWidget* parent, QString help )
 {
     setupUi( this );
 
+#ifdef SIMULIDE_ANDROID // Android windows have no title bar, so no close button
+    QPushButton* closeButton = new QPushButton( QCoreApplication::translate("PropDialog","Close"), this );
+    closeButton->setMinimumHeight( 36 );
+    closeButton->setAutoDefault( false );
+    verticalLayout->addWidget( closeButton );
+    QObject::connect( closeButton, &QPushButton::clicked, this, &QDialog::close );
+#endif
+
     setWindowFlags( Qt::Window | Qt::WindowTitleHint | Qt::Tool
                   | Qt::WindowSystemMenuHint | Qt::WindowCloseButtonHint );
 
@@ -238,6 +246,9 @@ void PropDialog::adjustWidgets()
         h = count*24*m_scale+100*m_scale+6;
     }
     if( h < m_minH ) h = m_minH;
+#ifdef SIMULIDE_ANDROID
+    h += 44; // Room for the Close button
+#endif
 
     this->setFixedHeight( h );
     this->setMaximumWidth( w+100*m_scale );
