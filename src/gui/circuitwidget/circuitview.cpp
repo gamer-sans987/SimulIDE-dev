@@ -26,6 +26,9 @@
 #include "utils.h"
 #include "e-diode.h"
 #include "linker.h"
+#ifdef SIMULIDE_ANDROID
+#include "mobile.h"
+#endif
 
 #define tr(str) QCoreApplication::translate("CircuitView",str)
 
@@ -58,6 +61,9 @@ CircuitView::CircuitView( QWidget *parent )
     setDragMode( RubberBandDrag );
 
     setAcceptDrops(true);
+#ifdef SIMULIDE_ANDROID
+    new TouchControls( this );
+#endif
 }
 CircuitView::~CircuitView() { }
 

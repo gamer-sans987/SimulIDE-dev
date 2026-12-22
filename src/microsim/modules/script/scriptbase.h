@@ -8,7 +8,9 @@
 #pragma once
 
 #include "angelscript.h"
+#ifndef SIMULIDE_ANDROID
 #include "as_jit.h"
+#endif
 
 #include "e-element.h"
 

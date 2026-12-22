@@ -1,0 +1,30 @@
+#pragma once
+#include <QObject>
+#include <QByteArray>
+
+// Stand-in for QSerialPort on Android: the port can never be opened
+class QSerialPort : public QObject
+{
+    Q_OBJECT
+    public:
+        enum DataBits    { Data5=5, Data6, Data7, Data8 };
+        enum Parity      { NoParity=0, EvenParity=2, OddParity, SpaceParity, MarkParity };
+        enum StopBits    { OneStop=1, TwoStop, OneAndHalfStop };
+        enum FlowControl { NoFlowControl, HardwareControl, SoftwareControl };
+
+        void setPortName( const QString& ) {}
+        bool setBaudRate( qint32 )         { return false; }
+        bool setDataBits( DataBits )       { return false; }
+        bool setParity( Parity )           { return false; }
+        bool setStopBits( StopBits )       { return false; }
+        bool setFlowControl( FlowControl ) { return false; }
+        bool open( int )                   { return false; }
+        bool isOpen() const                { return false; }
+        void close()                       {}
+        qint64 write( const QByteArray& )  { return -1; }
+        QByteArray readAll()               { return QByteArray(); }
+        QString errorString() const        { return "Serial ports are not supported on Android"; }
+
+    signals:
+        void readyRead();
+};

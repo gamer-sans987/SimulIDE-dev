@@ -14,7 +14,7 @@
 #include <stdlib.h>
 #include <fcntl.h>
 #include <unistd.h>
-#ifdef __linux__
+#if defined(__linux__) && !defined(__ANDROID__)
 #include <sys/mman.h>
 #include <sys/shm.h>
 #elif defined(_WIN32)
@@ -91,7 +91,7 @@ QemuDevice::QemuDevice( QString type, QString id )
     const int shMemSize = sizeof( qemuArena_t );
 
     // create the shared memory object
-#ifdef __linux__
+#if defined(__linux__) && !defined(__ANDROID__)
     const char* charMemKey = m_shMemKey.toLocal8Bit().data();
     m_shMemId = shm_open( charMemKey, O_CREAT | O_RDWR, 0666);
     if( m_shMemId != -1 )
@@ -140,7 +140,7 @@ QemuDevice::QemuDevice( QString type, QString id )
 QemuDevice::~QemuDevice()
 {
     //initialize();
-#ifdef __linux__
+#if defined(__linux__) && !defined(__ANDROID__)
     if( m_shMemId != -1 ) shm_unlink( m_shMemKey.toLocal8Bit().data() );
 #elif defined(_WIN32)
     if( m_wHandle != NULL )

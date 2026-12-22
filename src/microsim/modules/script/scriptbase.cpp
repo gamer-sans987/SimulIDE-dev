@@ -66,7 +66,7 @@ ScriptBase::ScriptBase( QString name )
     m_aEngine->RegisterGlobalFunction("void print(const string &in)", asFUNCTION(print), asCALL_CDECL);
 
     m_jit = nullptr;
-#ifdef __x86_64__
+#if defined(__x86_64__) && !defined(SIMULIDE_ANDROID)
     m_jit = new asCJITCompiler( JIT_NO_SUSPEND | JIT_SYSCALL_NO_ERRORS );
     m_aEngine->SetEngineProperty( asEP_INCLUDE_JIT_INSTRUCTIONS, 1 );
     m_aEngine->SetJITCompiler( m_jit );
@@ -78,7 +78,9 @@ ScriptBase::~ScriptBase()
 
     if( m_context ) m_context->Release();
     if( m_aEngine ) m_aEngine->ShutDownAndRelease();
+#ifndef SIMULIDE_ANDROID
     if( m_jit )     delete m_jit;
+#endif
 }
 
 void ScriptBase::setScriptFile( QString scriptFile, bool )

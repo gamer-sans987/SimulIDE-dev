@@ -14,6 +14,9 @@
 #include "circuitwidget.h"
 #include "editorwindow.h"
 #include "batchtest.h"
+#ifdef SIMULIDE_ANDROID
+#include "mobile.h"
+#endif
 
 void myMessageOutput( QtMsgType type, const QMessageLogContext &context, const QString &msg )
 {
@@ -60,7 +63,15 @@ int main( int argc, char *argv[] )
     }
 #endif
 
+#ifdef SIMULIDE_ANDROID
+    QApplication::setAttribute( Qt::AA_EnableHighDpiScaling );
+#endif
+
     QApplication app( argc, argv );
+
+#ifdef SIMULIDE_ANDROID
+    installBundledData();
+#endif
 
     QSettings settings( QStandardPaths::standardLocations( QStandardPaths::AppDataLocation).first()+"/simulide.ini",  QSettings::IniFormat, 0l );
 
@@ -83,7 +94,11 @@ int main( int argc, char *argv[] )
 
     MainWindow window;
     window.setLoc( locale );
+#ifdef SIMULIDE_ANDROID
+    window.showMaximized();
+#else
     window.show();
+#endif
 
     bool noGui = false;
 
